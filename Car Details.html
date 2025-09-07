@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Details - NEW CARRR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff6600;
+      --primary-dark: #e55500;
+      --secondary: #1a1a1a;
+      --accent: #f8f9fa;
+      --text: #2c2c2c;
+      --text-light: #6c757d;
+      --white: #ffffff;
+      --shadow: 0 10px 40px rgba(0,0,0,0.1);
+      --radius: 16px;
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text); }
+
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,102,0,0.1);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+
+    .nav-links { display: flex; list-style: none; gap: 2rem; }
+    .nav-links a { text-decoration: none; font-weight: 500; color: var(--text); }
+
+    .hero { min-height: 60vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; text-align: center; color: white; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1rem; }
+    .hero p { font-size: 1.1rem; opacity: 0.9; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem 2rem; }
+
+    .car-detail-card { display: flex; flex-wrap: wrap; gap: 2rem; background: var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .car-detail-card img { flex: 1 1 400px; max-height: 400px; object-fit: cover; border-radius: var(--radius); }
+    .car-info { flex: 1 1 400px; padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
+    .car-info h2 { font-size: 2rem; color: var(--secondary); margin-bottom: 1rem; }
+    .car-info .price { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem; }
+    .car-info .specs { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; font-size: 1rem; color: var(--text-light); }
+    .car-info .specs span { display: flex; align-items: center; gap: 0.25rem; }
+
+    .btn-primary { padding: 1rem 2rem; background: var(--primary); color: white; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; transition: var(--transition); text-decoration: none; text-align: center; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    @media(max-width: 768px){
+      .car-detail-card { flex-direction: column; }
+      .car-info { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">NEW CARRR</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#inventory">Inventory</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Car Details</h1>
+      <p>Everything you need to know about your chosen vehicle.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="car-detail-card" id="carDetail">
+      <!-- Car details will load here -->
+    </div>
+  </div>
+
+  <script>
+    const cars = [
+      {id:1,name:"2023 BMW M3 Competition",price:75000,image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=500&h=300&fit=crop",year:2023,mileage:"15,000 km",fuel:"Gasoline",transmission:"Automatic"},
+      {id:2,name:"2024 Mercedes-Benz C-Class",price:55000,image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=500&h=300&fit=crop",year:2024,mileage:"8,500 km",fuel:"Gasoline",transmission:"Automatic"},
+      {id:3,name:"2023 Audi A4 Quattro",price:48000,image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=500&h=300&fit=crop",year:2023,mileage:"22,000 km",fuel:"Gasoline",transmission:"Manual"},
+      {id:4,name:"2024 Tesla Model S",price:89000,image:"https://images.unsplash.com/photo-1617788138017-80ad40651399?w=500&h=300&fit=crop",year:2024,mileage:"5,200 km",fuel:"Electric",transmission:"Automatic"},
+      {id:5,name:"2023 Porsche 911 Carrera",price:125000,image:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=500&h=300&fit=crop",year:2023,mileage:"12,000 km",fuel:"Gasoline",transmission:"Manual"},
+      {id:6,name:"2024 Range Rover Evoque",price:62000,image:"https://images.unsplash.com/photo-1606016159991-d39b7ea35a6c?w=500&h=300&fit=crop",year:2024,mileage:"18,500 km",fuel:"Gasoline",transmission:"Automatic"}
+    ];
+
+    function getCarIdFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      return parseInt(params.get('id'));
+    }
+
+    function renderCarDetails() {
+      const carId = getCarIdFromURL();
+      const car = cars.find(c => c.id === carId);
+      const container = document.getElementById('carDetail');
+      if(!car){
+        container.innerHTML = "<p style='padding:2rem;font-size:1.2rem;'>Car not found. <a href='index.html'>Go back to inventory.</a></p>";
+        return;
+      }
+
+      container.innerHTML = `
+        <img src="${car.image}" alt="${car.name}">
+        <div class="car-info">
+          <h2>${car.name}</h2>
+          <div class="price">$${car.price.toLocaleString()}</div>
+          <div class="specs">
+            <span>📅 ${car.year}</span>
+            <span>🛣️ ${car.mileage}</span>
+            <span>⛽ ${car.fuel}</span>
+            <span>⚙️ ${car.transmission}</span>
+          </div>
+          <a href="index.html#contact" class="btn-primary">Contact About This Car</a>
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCarDetails);
+  </script>
+</body>
+</html>
